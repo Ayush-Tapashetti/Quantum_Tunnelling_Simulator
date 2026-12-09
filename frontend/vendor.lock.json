@@ -1,0 +1,97 @@
+{
+  "generated": "2026-12-06",
+  "note": "npm packages are installed and pinned in package.json; licence ids are from the npm registry license field. No copy-paste code is vendored except the Slider pattern (components/ui/Slider.tsx).",
+  "entries": [
+    {
+      "name": "shadcn/ui (pattern, Slider adapted)",
+      "source": "https://ui.shadcn.com",
+      "license": "MIT",
+      "version": "shadcn 4.24.1 (copy-paste pattern)",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "@radix-ui/react-slider",
+      "source": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "version": "1.6.2",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "@radix-ui/react-tabs",
+      "source": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "version": "1.2.2",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "@radix-ui/react-tooltip",
+      "source": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "version": "1.4.2",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "@radix-ui/react-toggle-group",
+      "source": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "version": "1.2.2",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "@radix-ui/react-collapsible",
+      "source": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "version": "1.2.2",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "react-resizable-panels",
+      "source": "https://github.com/bvaughn/react-resizable-panels",
+      "license": "MIT",
+      "version": "4.27.1",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "cmdk",
+      "source": "https://github.com/pacocoursey/cmdk",
+      "license": "MIT",
+      "version": "1.1.1",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "vaul",
+      "source": "https://github.com/emilkowalski/vaul",
+      "license": "MIT",
+      "version": "1.1.2",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "motion",
+      "source": "https://github.com/motiondivision/motion",
+      "license": "MIT",
+      "version": "15.0.1",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "uplot",
+      "source": "https://github.com/leeoniya/uPlot",
+      "license": "MIT",
+      "version": "1.6.32",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "katex",
+      "source": "https://github.com/KaTeX/KaTeX",
+      "license": "MIT",
+      "version": "0.19.1",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "lucide-react",
+      "source": "https://github.com/lucide-icons/lucide",
+      "license": "ISC",
+      "version": "1.88.0",
+      "checked": "2026-12-06"
+    }
+  ]
+}

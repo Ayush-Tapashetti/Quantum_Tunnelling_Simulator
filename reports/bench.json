@@ -1,0 +1,22 @@
+{
+  "generated": "2026-12-06T03:03:03.351Z",
+  "node": "v22.23.5",
+  "rows": [
+    {
+      "n_points": 1000,
+      "thomas_median_ms": 0.0404
+    },
+    {
+      "n_points": 4000,
+      "thomas_median_ms": 0.1492
+    },
+    {
+      "n_points": 16000,
+      "thomas_median_ms": 0.4224
+    },
+    {
+      "n_points": 521,
+      "pipeline_median_ms_default_rect": 0.0617
+    }
+  ]
+}

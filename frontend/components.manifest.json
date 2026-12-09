@@ -1,0 +1,46 @@
+{
+  "components": [
+    {
+      "name": "ParamSlider",
+      "source": "shadcn/ui Slider pattern on @radix-ui/react-slider",
+      "license": "MIT",
+      "used_by": ["features/controls/ControlsPane"]
+    },
+    {
+      "name": "ScopePlot",
+      "source": "uplot",
+      "license": "MIT",
+      "used_by": ["features/lab/Stage"]
+    },
+    {
+      "name": "CommandPalette",
+      "source": "cmdk",
+      "license": "MIT",
+      "used_by": ["layouts/Shell"]
+    },
+    {
+      "name": "Workspace panes",
+      "source": "react-resizable-panels",
+      "license": "MIT",
+      "used_by": ["layouts/Shell"]
+    },
+    {
+      "name": "Controls sheet",
+      "source": "vaul",
+      "license": "MIT",
+      "used_by": ["layouts/Shell (phone)"]
+    },
+    {
+      "name": "Method equations",
+      "source": "katex",
+      "license": "MIT",
+      "used_by": ["features/method/MethodDrawer"]
+    },
+    {
+      "name": "Icons",
+      "source": "lucide-react",
+      "license": "ISC",
+      "used_by": ["layouts/Shell", "features/method/MethodDrawer"]
+    }
+  ]
+}

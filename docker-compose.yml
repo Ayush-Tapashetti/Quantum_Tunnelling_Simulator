@@ -1,0 +1,14 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        SITE_URL: ${SITE_URL:-http://localhost:8080}
+        VITE_APP_VERSION: ${VITE_APP_VERSION:-0.1.0}
+    image: qts-frontend:${IMAGE_TAG:-local}
+    environment:
+      ALLOW_INDEXING: ${ALLOW_INDEXING:-false}
+      SEO_MODE: ${SEO_MODE:-none}
+    ports: ["${FRONTEND_PORT:-8080}:8080"]
+    read_only: false
+    restart: unless-stopped

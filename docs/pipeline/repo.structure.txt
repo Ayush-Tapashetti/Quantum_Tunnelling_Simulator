@@ -1,0 +1,75 @@
+qts/
+├── .env.example
+├── docker-compose.yml                  # Step 8: frontend service only
+├── docker-compose.dev.yml              # Step 8: vite dev server with bind mount
+├── docs/
+│   ├── pipeline/                       # 01..07 artifacts, 
+│   └── report/                         # course write-up (method, validation tables, figures)
+├── reports/                            # verification-07a..07h.json, bench.json, sweep-tolerance.json
+├── scripts/
+│   ├── gate-lib.mjs
+│   ├── gate-01.mjs … gate-08.mjs
+│   └── verify-docker.sh                # Step 8
+└── frontend/
+    ├── Dockerfile                      # Step 8: node:24-alpine build -> nginx:stable-alpine
+    ├── nginx.conf                      # Step 8: SPA fallback for /, real 404 elsewhere, /health, noindex header
+    ├── docker/40-seo.sh                # Step 8: writes disallow-all robots.txt unless ALLOW_INDEXING=true
+    ├── package.json
+    ├── package-lock.json
+    ├── tsconfig.json                   # strict
+    ├── vite.config.ts
+    ├── vitest.config.ts
+    ├── playwright.config.ts
+    ├── eslint.config.js                # no-restricted-imports: src/domain may not import react/dom/state
+    ├── index.html                      # <meta name="robots" content="noindex">
+    ├── public/
+    │   └── robots.txt                  # Disallow: /
+    ├── scripts/
+    │   ├── bench.ts                    # DIFF-003: N = 1k/4k/16k median solve time -> reports/bench.json
+    │   └── sweep-report.ts             # DIFF-001: E/V0/a sweep tolerance table -> reports/sweep-tolerance.json
+    ├── e2e/
+    │   └── lab.spec.ts                 # slider -> plots + panels update
+    └── src/
+        ├── main.tsx
+        ├── app/                        # App shell, layout (Step 6B)
+        ├── styles/tokens.css           # design tokens (Step 6B, from experience.json)
+        ├── seo/                        # Noindex head only (seo.mode = none)
+        ├── domain/                     # PURE physics (Step 5B): no React, no DOM, no clock
+        │   ├── types.ts                # SimulationParams, Grid, Potential, Solution, ...
+        │   ├── units.ts                # HBAR2_OVER_2ME = 0.0380998 eV·nm²
+        │   ├── errors.ts               # InvalidParams, GridTooLarge, SingularSystem
+        │   ├── complex.ts              # split re/im Float64Array helpers
+        │   ├── presets.ts              # BarrierPreset records
+        │   ├── grid.ts                 # makeGrid
+        │   ├── potentials.ts           # buildPotential
+        │   ├── fdm/
+        │   │   ├── wavenumber.ts       # discreteWavenumber
+        │   │   ├── assemble.ts         # assembleSystem
+        │   │   ├── thomas.ts           # thomasSolve
+        │   │   ├── coefficients.ts     # extractCoefficients
+        │   │   └── solve.ts            # solveFdm
+        │   ├── reference/
+        │   │   ├── analytic.ts         # analyticRectT
+        │   │   └── tmm.ts              # transferMatrix
+        │   ├── classical.ts            # classicalPredict
+        │   ├── validation.ts           # compareValidation
+        │   ├── plot.ts                 # toPlotSeries
+        │   ├── sweep.ts                # sweepTransmission
+        │   └── __tests__/              # vitest: unit + property + tolerance sweeps
+        ├── engine/                     # "service" layer: memoised params -> {grid, pot, sol, classical, validation, series}
+        │   ├── pipeline.ts             # single entry, async-agnostic (worker-ready)
+        │   └── worker.ts               # optional, only if bench shows > 8 ms on phones
+        ├── state/
+        │   └── store.ts                # zustand: params, preset, UI toggles
+        ├── components/
+        │   ├── ui/                     # own primitives (slider, card, drawer)
+        │   ├── vendor/                 # adopted OSS components (Step 4B/6C), vendor.lock.json
+        │   └── adapters/               # uPlot React wrapper, KaTeX renderer
+        └── features/                   # Step 6C
+            ├── lab/                    # FEAT-002 plots + sliders
+            ├── presets/                # FEAT-003
+            ├── classical/              # FEAT-004
+            ├── validation/             # FEAT-005
+            └── method/                 # DIFF-002 glass-box drawer
+
+Not created (no backend): backend/, backend/errors.json, backend/openapi.yaml, frontend/src/api/.

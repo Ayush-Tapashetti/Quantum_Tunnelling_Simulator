@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import 'uplot/dist/uPlot.min.css';
+
+@theme inline {
+  --color-bg: var(--qt-bg);
+  --color-pane: var(--qt-pane);
+  --color-pane-2: var(--qt-pane-2);
+  --color-line: var(--qt-border);
+  --color-line-strong: var(--qt-border-strong);
+  --color-fg: var(--qt-text);
+  --color-muted: var(--qt-muted);
+  --color-dim: var(--qt-dim);
+  --color-psi-re: var(--qt-psi-re);
+  --color-psi-im: var(--qt-psi-im);
+  --color-prob: var(--qt-prob);
+  --color-potential: var(--qt-potential);
+  --color-energy: var(--qt-energy);
+  --color-pass: var(--qt-pass);
+  --color-warn: var(--qt-warn);
+  --color-fail: var(--qt-fail);
+  --font-mono: var(--qt-font);
+  --radius-qt: var(--qt-radius);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--qt-bg);
+  color: var(--qt-text);
+  font-family: var(--qt-font);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--qt-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* oscilloscope dotted grid behind the stage */
+.qt-scope {
+  background-color: var(--qt-pane);
+  background-image: radial-gradient(var(--qt-border) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.qt-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--qt-muted);
+}
+
+.qt-pulse {
+  animation: qt-pulse var(--qt-dur-pulse) var(--qt-ease) 1;
+}
+@keyframes qt-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--qt-energy) 70%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.qt-fade {
+  transition:
+    color var(--qt-dur-fade) var(--qt-ease),
+    background-color var(--qt-dur-fade) var(--qt-ease),
+    border-color var(--qt-dur-fade) var(--qt-ease);
+}
+
+/* uPlot theming */
+.uplot,
+.uplot * {
+  font-family: var(--qt-font) !important;
+}
+.u-legend {
+  display: none;
+}
+.u-select {
+  background: color-mix(in srgb, var(--qt-psi-re) 12%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

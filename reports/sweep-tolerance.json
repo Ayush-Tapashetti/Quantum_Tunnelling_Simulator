@@ -1,0 +1,34 @@
+{
+  "generated": "2026-12-06T18:34:34.503Z",
+  "tolerances": {
+    "rel": 0.01,
+    "abs": 0.000001,
+    "flux": 0.001
+  },
+  "rows": [
+    {
+      "preset": "rect",
+      "cases": 800,
+      "worst_err_vs_analytic": 0.0004840579850508816,
+      "worst_err_vs_tmm": 0.0004840579850508816,
+      "worst_case_tmm": "V0=3 a=2 E=2.977",
+      "worst_flux_error": 1.4210854715202004e-14
+    },
+    {
+      "preset": "double",
+      "cases": 800,
+      "worst_err_vs_analytic": null,
+      "worst_err_vs_tmm": 0.004510440296357933,
+      "worst_case_tmm": "V0=3 a=0.6 E=3.284",
+      "worst_flux_error": 1.6431300764452317e-14
+    },
+    {
+      "preset": "tilted",
+      "cases": 800,
+      "worst_err_vs_analytic": null,
+      "worst_err_vs_tmm": 0.00046338662592224533,
+      "worst_case_tmm": "V0=3 a=2 E=2.465",
+      "worst_flux_error": 1.5987211554602254e-14
+    }
+  ]
+}

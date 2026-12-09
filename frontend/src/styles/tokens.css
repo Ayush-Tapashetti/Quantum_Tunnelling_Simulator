@@ -1,0 +1,39 @@
+/* Design tokens generated from docs/pipeline/experience.json (visual, motion). Dark only. */
+:root {
+  --qt-bg: #0a0f14;
+  --qt-pane: #0e161d;
+  --qt-pane-2: #121c25;
+  --qt-border: #1c2a33;
+  --qt-border-strong: #2a3d4a;
+  --qt-text: #e2e8f0;
+  --qt-muted: #94a3b8;
+  --qt-dim: #64748b;
+
+  --qt-psi-re: #22d3ee;
+  --qt-psi-im: #a78bfa;
+  --qt-prob: #34d399;
+  --qt-potential: #64748b;
+  --qt-energy: #fbbf24;
+
+  --qt-pass: #34d399;
+  --qt-warn: #fbbf24;
+  --qt-fail: #fb7185;
+  --qt-focus: #22d3ee;
+
+  --qt-radius: 4px;
+  --qt-gap: 6px;
+  --qt-font: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --qt-dur-fast: 120ms;
+  --qt-dur-pulse: 200ms;
+  --qt-dur-fade: 150ms;
+  --qt-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --qt-dur-fast: 0ms;
+    --qt-dur-pulse: 0ms;
+    --qt-dur-fade: 0ms;
+  }
+}
